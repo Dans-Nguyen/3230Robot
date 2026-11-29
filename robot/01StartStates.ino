@@ -24,7 +24,7 @@ int StartStates(int state){
 
       rackTrajectory.update();
 
-      if(distSensorF.getDistCm() <= 32){
+      if(distSensorF.getDistCm() <= 32 && rackTrajectory.state == RackTrajectory::IDLE){
         // distance from wall and front sensor achieved, stop line following
         drive.stop();
         state = 2;
@@ -35,8 +35,7 @@ int StartStates(int state){
     case 2:{ // turn 90 degrees
       if (driveTrajectory.state == DriveTrajectory::IDLE) {
         driveTrajectory.reset();
-        // Start command sets driveTrajecoty state to ACTIVE
-        driveTrajectory.startRotate(PI/2.0f, 1); // 90 deg in 1 seconds
+        driveTrajectory.startRotate(PI/2.0f, 1.0f); // 90 deg in 1 seconds
       }
 
       driveTrajectory.update();
@@ -66,6 +65,5 @@ int StartStates(int state){
       }
     break;}
   }
-
   return state;
 }

@@ -17,8 +17,13 @@ SerialCommsUno SerialUno(UnoXbee, 115200UL); // Must match Mega's Serial2 baud r
 
 int state = 0; // Internal state
 int stateSend = 0; // State sent to mega
-uint8_t activeOrder[SerialCommsUno::MAX_ARRAY_SIZE];
+static uint8_t activeOrder[SerialCommsUno::MAX_ARRAY_SIZE] = {0, 1, 2, 0, 3};
 
+// Time variables
+unsigned long blockProcessT = 0;
+
+// Time bools
+bool blockProcessTiming = false;
 
 void setup() {
   Serial.begin(57600); 
@@ -27,6 +32,9 @@ void setup() {
   // Begin component objects
   hallEffect.begin();
   colorSensor.begin();
+
+  // Reset Mega
+  SerialUno.sendState(0);
 
   Serial.println(F("UNO remote ready"));
 
@@ -39,6 +47,8 @@ void loop() {
 
   if (SerialUno.stateAvailable) {
     state = SerialUno.getState();
+    Serial.print("Set state to: ");
+    Serial.println(state);
 
   } else if (SerialUno.arrayAvailable){
     const uint8_t* receivedOrder = SerialUno.getArray();
@@ -63,7 +73,12 @@ void loop() {
     while (Serial.available() > 0) {
         Serial.read();
     }
+
+    Serial.print("Set state to: ");
+    Serial.println(state);
   }
 
   state = TestCasesUno(state);
+
+  state = UnoStates(state);
 }

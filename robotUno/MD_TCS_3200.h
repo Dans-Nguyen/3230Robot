@@ -63,7 +63,7 @@ public:
     // Collects and filters data using averaging filter
     digitalWrite(_s2, s2State);
     digitalWrite(_s3, s3State);
-    delay(2);  // let the selected filter settle
+    //delay(2);  // let the selected filter settle
 
     unsigned long sum = 0;
     for (uint8_t i = 0; i < _numSamples; i++) {
@@ -131,7 +131,7 @@ public:
       _blockDetected = true;
 
     }
-    */
+    
   }
 
   char getColor() const {

@@ -3,19 +3,35 @@ int LoopCases(int state){
   // LOOPING CASES
   switch(state){
     case 49:{ // get order
-      order.clear();
+      order.update();
+      
+      if (order.available()) {
 
-      if (order.update()) {
-        activeOrderCount = order.count();
-        
-        // A complete start → colors → end message was received.
-        for (uint8_t i = 0; i < order.count(); i++) {
-          activeOrder[i] = order.block(i); // store block color to activeOrder
-          //Serial.println(activeOrder[i]);
+        // Clear order
+        for (uint8_t i = 0; i < SerialCommsMega::MAX_ARRAY_SIZE; i++) {
+          activeOrder[i] = 0;
         }
-        state = 50;
-      }
 
+        activeOrderCount = order.count();
+
+        for (uint8_t i = 0; i < activeOrderCount; i++) {
+          activeOrder[i] = order.block(i);
+        }
+
+        // print order
+        for (uint8_t i = 0; i < SerialCommsMega::MAX_ARRAY_SIZE; i++) {
+          Serial.print(activeOrder[i]);
+          Serial.print('\t');
+        }
+        Serial.println();
+
+        order.clear(); // clear after copying order
+
+        SerialMega.sendArray(activeOrder); // send order to uno
+
+        state = 50;
+
+      }
     break;}
 
     case 50:{ // set rack to init position and hit picking station button
@@ -45,9 +61,7 @@ int LoopCases(int state){
 
     case 51:{ // wait for block detection
       detectBlock.update();
-      bool blockDetected = detectBlock.blockDetected();
-
-      if(blockDetected){
+      if(detectBlock.blockDetected()){
         state = 52;
       }
     break;}
@@ -59,18 +73,25 @@ int LoopCases(int state){
       }
 
       detectBlock.update();
-      char blockColor = detectBlock.getColor();
-      bool isMagnet = detectBlock.isMagnet();
 
-    if (millis() - blockProcessT > 500UL){ // wait .5 s
-      if(blockColor == 'B' || isMagnet){
-        // discard block
-        state = 53;
-      } else{
-        // keep block
-        state = 54;
+      if (millis() - blockProcessT > 500UL){ // wait .5 s
+        bool colorIsListed = false;
+
+        for (uint8_t i = 0; i < SerialCommsMega::MAX_ARRAY_SIZE; i++) {
+          if (detectBlock.getColor() == activeOrder[i]) {
+            colorIsListed = true;
+            break;
+          }
+        }
+        
+        if(!colorIsListed || detectBlock.isMagnet()){
+          // discard block
+          state = 53;
+        } else{
+          // keep block
+          state = 54;
+        }
       }
-    }
 
     break;}
 

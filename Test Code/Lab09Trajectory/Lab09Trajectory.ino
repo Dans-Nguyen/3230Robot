@@ -83,10 +83,10 @@ void loop() {
   }
 
   // drive straight 50 cm
-  // theta1_final = xf/rw; // final distance 50 cm
-  // theta2_final = xf/rw; // final distance 50 cm
-  // omega1_des = theta1_final/maxT; // rad/s
-  // omega2_des = theta2_final/maxT; // rad/s 
+  theta1_final = xf/rw; // final distance 50 cm
+  theta2_final = xf/rw; // final distance 50 cm
+  omega1_des = theta1_final/maxT; // rad/s
+  omega2_des = theta2_final/maxT; // rad/s 
 
   // turn in place 180 deg
   // theta1_final = -phif*D*0.5/rw; 
@@ -95,10 +95,10 @@ void loop() {
   // omega2_des = theta2_final/maxT; // rad/s 
 
   // Drive in circle of r = 50 cm
-  theta1_final = phid*R/rw; 
-  theta2_final = phid*(R+D)/rw;
-  omega1_des = theta1_final/maxT; // rad/s
-  omega2_des = theta2_final/maxT; // rad/s 
+  // theta1_final = phid*R/rw; 
+  // theta2_final = phid*(R+D)/rw;
+  // omega1_des = theta1_final/maxT; // rad/s
+  // omega2_des = theta2_final/maxT; // rad/s 
   
   theta1_des = theta1_des + omega1_des*deltaT;
   theta2_des = theta2_des + omega2_des*deltaT;

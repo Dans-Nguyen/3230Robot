@@ -44,7 +44,7 @@ int PickStationTrajStates(int state){
       driveTrajectory.update();
 
       if (driveTrajectory.state == DriveTrajectory::IDLE) {
-        state = 50;                  // Advance to next robot state
+        state = 49;                  // Advance to next robot state
       }
     break;}
 

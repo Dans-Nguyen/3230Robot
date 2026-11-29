@@ -14,11 +14,48 @@ int TestCasesUno(int state){
 
     break;}
 
-    case 122: {
-      SerialUno.sendState((int)300);
+    case 122: { // send state
+      SerialUno.sendState((int)49);
       state = 0;
       break;
     }
+
+    case 123: { // start mega
+      SerialUno.sendState((int)1);
+      state = 1;
+    break;}
+
+    case 124: { // test order array manipulation
+      detectBlock.update();
+      if (detectBlock.blockDetected()) {
+        uint8_t blockColor = detectBlock.getColor();
+        bool isMagnet = detectBlock.isMagnet();
+        bool matchFound = false;
+
+        // Clear the first slot matching this color.
+        for (uint8_t i = 0; i < SerialCommsUno::MAX_ARRAY_SIZE; i++) {
+          if (activeOrder[i] == blockColor) {
+            activeOrder[i] = 0;
+            matchFound = true;
+            break;
+          }
+        }
+
+        Serial.print(F("Color: "));
+        Serial.print(blockColor);
+        Serial.print(F(", magnet: "));
+        Serial.print(isMagnet);
+        Serial.print(F(", order: "));
+
+        for (uint8_t i = 0; i < SerialCommsUno::MAX_ARRAY_SIZE; i++) {
+          Serial.print(activeOrder[i]);
+          Serial.print('\t');
+        }
+        Serial.println();
+
+        state = 123; 
+      }
+    break;}
     
   
   }

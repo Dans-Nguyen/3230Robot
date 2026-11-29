@@ -10,7 +10,7 @@ double t, t0, print_time=0; // declare some time variables
 
 void setup() {
   // put your setup code here, to run once:
-  Serial.begin(9600);
+  Serial.begin(57600);
 
   t0 = micros()/1000000.;
 }

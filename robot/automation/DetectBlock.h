@@ -15,7 +15,7 @@ public:
     _blockDetected = _colorSensor.blockDetected();
 
     // Check if quiescent voltage is some value above or below 2.5V
-    if (_Volt >= 2.6f || _Volt <= 2.4f) {
+    if (_Volt >= 2.7f || _Volt <= 2.3f) {
       _isMagnet = true;
     } else {
       _isMagnet = false;
