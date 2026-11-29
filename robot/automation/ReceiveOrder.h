@@ -115,6 +115,11 @@ private:
   void handleSymbol(BlockColor code) {
     if (code == START) {
       _count = 0;
+
+      for (uint8_t i = 0; i < MAX_BLOCKS; i++) {
+        _blocks[i] = NONE;
+      }
+
       _receiving = true;
       _complete = false;
       return;
