@@ -29,44 +29,25 @@ int TestStates(int state){
     // 121 state for testing block detection
     case 121:{
       detectBlock.update();
-      char blockColor = detectBlock.getColor();
+      int blockColor = detectBlock.getColor();
       bool isMagnet = detectBlock.isMagnet();
+      bool blockDetected = detectBlock.blockDetected();
       Serial.print(blockColor);
-      Serial.println(isMagnet);
+      Serial.print(isMagnet);
+      Serial.println(blockDetected);
       
     break;}
 
-    // 122 state for testing trajectory
-    case 122:{
+    case 122: { // send state
+      SerialMega.sendState((int)300);
+      state = 0;
+      break;
+    }
 
-      if (driveTrajectory.state == DriveTrajectory::IDLE) {
-        driveTrajectory.reset();
-        driveTrajectory.startStraight(50.0, 1.0); // 50 cm in 6 seconds
-      }
-
-      driveTrajectory.update();
-
-      if (driveTrajectory.state == DriveTrajectory::IDLE) {
-        state = 999;                  // Advance to next robot state
-      }
-    break;}
-
-    // 123 state for testing rack trajectory
-    case 123:{
-      if (rackTrajectory.state == RackTrajectory::IDLE) {
-        rackTrajectory.setPosition(20.0, 15.0); // 10 cm at 5 cm/s
-      }
-
-      rackTrajectory.update();
-
-      if (rackTrajectory.state == RackTrajectory::IDLE) {
-        state = 999;                  // Advance to next robot state
-      }
-    break;}
-
-    // 124 state for testing limit switch
-    case 124:{
-      Serial.println(limSwitch.state());
+    case 123: { // send array
+      const uint8_t activeOrder[SerialCommsMega::MAX_ARRAY_SIZE] = {0, 1, 2, 0, 2};
+      SerialMega.sendArray(activeOrder);
+      state = 0;
     break;}
 
 
@@ -134,7 +115,10 @@ int TestStates(int state){
         state = 999;
       }
     break;}
+
   }
+
+  
 
   return state;
 }

@@ -32,7 +32,7 @@ public:
         _serialPort.write(highByte(state));
     }
 
-    void sendArray(int array[MAX_ARRAY_SIZE]) {
+    void sendArray(uint8_t array[MAX_ARRAY_SIZE]) {
         _serialPort.write(_arrayFlag); // send array flag
         for (uint8_t i = 0; i < MAX_ARRAY_SIZE; i++) {
             _serialPort.write((uint8_t)array[i]);

@@ -42,7 +42,8 @@ class PID {
       _P = _kp*_error;
 
       // I term
-      _I = 0;
+      _integral += _error * _dt;
+      _I = _ki * _integral;
 
       // D term
       _derivative = (_error - _prevError) / _dt;

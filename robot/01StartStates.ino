@@ -10,21 +10,22 @@ int StartStates(int state){
       rackTrajectory.update();
 
       if (rackTrajectory.state == RackTrajectory::IDLE) {
-        state = 999;                  // Advance to next robot state
+        state = 999;
       }
     break;}
 
     // LEAVING STARTING AREA
-    case 1:{ // line follow and extend rack
-      lineFollow.start(200);
+    case 1:{
+      lineFollow.start(200); // start line follow
 
+      // extend rack
       if (rackTrajectory.state == RackTrajectory::IDLE) {
         rackTrajectory.setPosition(10.0, rackSpeed); // 10 cm at 5 cm/s
       }
 
       rackTrajectory.update();
 
-      if(distSensorF.getDistCm() <= 32){
+      if(distSensorF.getDistCm() <= 32 && rackTrajectory.state == RackTrajectory::IDLE){
         // distance from wall and front sensor achieved, stop line following
         drive.stop();
         state = 2;
@@ -35,8 +36,7 @@ int StartStates(int state){
     case 2:{ // turn 90 degrees
       if (driveTrajectory.state == DriveTrajectory::IDLE) {
         driveTrajectory.reset();
-        // Start command sets driveTrajecoty state to ACTIVE
-        driveTrajectory.startRotate(PI/2.0f, 1); // 90 deg in 1 seconds
+        driveTrajectory.startRotate(PI/2.0f, 1.0f); // 90 deg in 1 seconds
       }
 
       driveTrajectory.update();
@@ -66,6 +66,5 @@ int StartStates(int state){
       }
     break;}
   }
-
   return state;
 }

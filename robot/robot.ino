@@ -86,24 +86,31 @@ DriveTrajectory driveTrajectory(50.0f, 64, 4.2f, 21.7f, drive,
 RackTrajectory rackTrajectory(78.0f, 20, 1.252f, 
                               motor20D, enc3, limSwitch, rackTrajPID);
 
- 
-double t, t_old, deltaT, t0 = 0;  // declare some time variables
+// Time variables
+double t, t_old, deltaT, t0 = 0;
 unsigned long wallFollowStartT = 0;
-unsigned long servoStartT = 0;
+unsigned long servoStartT = 0;  // Servo time variable for pick station buttomn
+unsigned long servoStartTG = 0; // Servo time variable for Ginny servos
 unsigned long blockProcessT = 0;
+
+// bools
 bool wallFollowTiming = false;
 bool servoTiming = false;
+bool servoTimingG = false;
 bool blockProcessTiming = false;
+bool orderCleared = false;
 
 // Initialize data storage variables
 float rackSpeed = 15.0f; // rack speed in cm/s
 
 // Active order storage variable
-uint8_t activeOrder[ReceiveOrder::MAX_BLOCKS];
+uint8_t activeOrder[ReceiveOrder::MAX_BLOCKS] = {0, 1, 0, 0, 0};
 uint8_t activeOrderCount = 0;
 
 // Initialize state variables
+int receivedState = 0;
 int state = 0;
+int stateG = 0; // State variables for Ginny
 
 void setup() {
   Serial.begin(57600);      // for Serial Monitor messages
@@ -132,24 +139,38 @@ void setup() {
 }
 
 void loop() {
-  // Check for serial comm
+  // Some objects need to check for updates every loop
   SerialMega.update();
-  // while (Serial2.available() > 0) {
-  //     int receivedByte = Serial2.read();
-
-  //     Serial.print(F("Serial2 byte: "));
-  //     Serial.println(receivedByte);
-  // }
-  Serial.println(state);
 
   if (SerialMega.stateAvailable) {
-    state = SerialMega.getState();
+    receivedState = SerialMega.getState();
+
+    // Set Ginny state if Mega receives special state value
+    if (receivedState == 512) { // Reverse conveyor
+      stateG = 1;
+      Serial.print("Set stateG to: ");
+      Serial.println(stateG);
+    } else if (receivedState == 513) { // Ship button
+      stateG = 2;
+      Serial.print("Set stateG to: ");
+      Serial.println(stateG);
+    } else { // Default to setting Percy state
+      state = receivedState;
+      Serial.print("Set state to: ");
+      Serial.println(state);
+    }
+
+
   } else if (SerialMega.arrayAvailable){
     const uint8_t* receivedOrder = SerialMega.getArray();
 
     for (uint8_t i = 0; i < SerialCommsMega::MAX_ARRAY_SIZE; i++) {
         activeOrder[i] = receivedOrder[i];
+        Serial.print(activeOrder[i]);
+        Serial.print("\t");
     }
+
+    Serial.println("");
   }
   
 
@@ -164,16 +185,21 @@ void loop() {
     while (Serial.available() > 0) {
         Serial.read();
     }
+    Serial.print("Set state to: ");
+    Serial.println(state);
   }
 
   // LEAVING START AREA 0 - 3
   state = StartStates(state);
 
-  // PICKING STATION TRAJECTORY 4 - 
+  // PICKING STATION TRAJECTORY 4 - 6
   state = PickStationTrajStates(state);
 
-  // LOOP STATES 50 -
+  // LOOP 49 ONWARDS
   state = LoopCases(state);
+
+  // GINNY 1-2
+  stateG = MiscStates(stateG); 
 
   // TEST CASES
   state = TestStates(state);

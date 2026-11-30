@@ -65,13 +65,20 @@ public:
     return (index < _count) ? _blocks[index] : NONE;
   }
 
-  // Call after your robot has copied/acted on the current order.
+  // Call after robot has copied the current order.
   void clear() {
     _count = 0;
+
+    for (uint8_t i = 0; i < MAX_BLOCKS; i++) {
+      _blocks[i] = NONE;
+    }
+
     _receiving = false;
     _complete = false;
     _waitingForGap = false;
     _pendingCode = NONE;
+    _sampleCode = NONE;
+    _sameSamples = 0;
   }
 
 private:
@@ -108,6 +115,11 @@ private:
   void handleSymbol(BlockColor code) {
     if (code == START) {
       _count = 0;
+
+      for (uint8_t i = 0; i < MAX_BLOCKS; i++) {
+        _blocks[i] = NONE;
+      }
+
       _receiving = true;
       _complete = false;
       return;
