@@ -10,14 +10,15 @@ int StartStates(int state){
       rackTrajectory.update();
 
       if (rackTrajectory.state == RackTrajectory::IDLE) {
-        state = 999;                  // Advance to next robot state
+        state = 999;
       }
     break;}
 
     // LEAVING STARTING AREA
-    case 1:{ // line follow and extend rack
-      lineFollow.start(200);
+    case 1:{
+      lineFollow.start(200); // start line follow
 
+      // extend rack
       if (rackTrajectory.state == RackTrajectory::IDLE) {
         rackTrajectory.setPosition(10.0, rackSpeed); // 10 cm at 5 cm/s
       }

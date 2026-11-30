@@ -47,7 +47,7 @@ int UnoStates(int state){
           state = 3;
         } else{
           // discard block
-          //SerialUno.sendState((int))
+          SerialUno.sendState((int)512);
           state = 3;
         }
 

@@ -26,6 +26,7 @@ public:
         _serialPort.begin(_baudRate); // initialize serial port
     }
 
+    // Send states for Percy
     void sendState(int state){
         _serialPort.write(_stateFlag);
         _serialPort.write(lowByte(state));
@@ -104,6 +105,7 @@ private:
 
     const uint8_t _stateFlag = 255;
     const uint8_t _arrayFlag = 254;
+    const uint8_t _stateGFlag = 253;
 
     unsigned long _baudRate;
 };

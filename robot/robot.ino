@@ -89,12 +89,14 @@ RackTrajectory rackTrajectory(78.0f, 20, 1.252f,
 // Time variables
 double t, t_old, deltaT, t0 = 0;
 unsigned long wallFollowStartT = 0;
-unsigned long servoStartT = 0;
+unsigned long servoStartT = 0;  // Servo time variable for pick station buttomn
+unsigned long servoStartTG = 0; // Servo time variable for Ginny servos
 unsigned long blockProcessT = 0;
 
 // bools
 bool wallFollowTiming = false;
 bool servoTiming = false;
+bool servoTimingG = false;
 bool blockProcessTiming = false;
 bool orderCleared = false;
 
@@ -106,7 +108,9 @@ uint8_t activeOrder[ReceiveOrder::MAX_BLOCKS] = {0, 1, 0, 0, 0};
 uint8_t activeOrderCount = 0;
 
 // Initialize state variables
+int receivedState = 0;
 int state = 0;
+int stateG = 0; // State variables for Ginny
 
 void setup() {
   Serial.begin(57600);      // for Serial Monitor messages
@@ -139,9 +143,23 @@ void loop() {
   SerialMega.update();
 
   if (SerialMega.stateAvailable) {
-    state = SerialMega.getState();
-    Serial.print("Set state to: ");
-    Serial.println(state);
+    receivedState = SerialMega.getState();
+
+    // Set Ginny state if Mega receives special state value
+    if (receivedState == 512) { // Reverse conveyor
+      stateG = 1;
+      Serial.print("Set stateG to: ");
+      Serial.println(stateG);
+    } else if (receivedState == 513) { // Ship button
+      stateG = 2;
+      Serial.print("Set stateG to: ");
+      Serial.println(stateG);
+    } else { // Default to setting Percy state
+      state = receivedState;
+      Serial.print("Set state to: ");
+      Serial.println(state);
+    }
+
 
   } else if (SerialMega.arrayAvailable){
     const uint8_t* receivedOrder = SerialMega.getArray();
@@ -174,11 +192,14 @@ void loop() {
   // LEAVING START AREA 0 - 3
   state = StartStates(state);
 
-  // PICKING STATION TRAJECTORY 4 - 
+  // PICKING STATION TRAJECTORY 4 - 6
   state = PickStationTrajStates(state);
 
-  // LOOP STATES 50 -
+  // LOOP 49 ONWARDS
   state = LoopCases(state);
+
+  // GINNY 1-2
+  stateG = MiscStates(stateG); 
 
   // TEST CASES
   state = TestStates(state);

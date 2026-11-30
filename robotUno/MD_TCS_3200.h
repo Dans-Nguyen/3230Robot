@@ -88,7 +88,7 @@ public:
     // Serial.print("\t");
     // Serial.println(_Cf, 2);
 
-    if (_Cf <= 0 || _Cf >= 200) {
+    if (_Cf <= 0 || _Cf >= 150) {
       _blockColor = 0;   // invalid/no reading
       _blockDetected = false;
       return;

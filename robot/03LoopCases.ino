@@ -2,7 +2,11 @@ int LoopCases(int state){
 
   // LOOPING CASES
   switch(state){
-    case 49:{ // get order
+    case 49:{
+      // Start Uno
+      SerialMega.sendState((int)1);
+      
+      // get order
       order.update();
       
       if (order.available()) {
