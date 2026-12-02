@@ -45,9 +45,11 @@ void setup() {
   md.enableDrivers();
   md.flipM1(true);
 
+  analogWrite(5, 0);
+  analogWrite(6, 0);
 
 
-  Serial.begin(9600);
+  Serial.begin(57600);
     
   // Uncomment the following code when you get to the relevant section in lab
   // in order to input Kp and base_speed from Serial Monitor

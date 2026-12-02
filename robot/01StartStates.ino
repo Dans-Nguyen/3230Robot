@@ -16,8 +16,8 @@ int StartStates(int state){
 
     // LEAVING STARTING AREA
     case 1:{
-      lineFollow.start(200); // start line follow
-
+      lineFollow.start(100); // start line follow
+      
       // extend rack
       if (rackTrajectory.state == RackTrajectory::IDLE) {
         rackTrajectory.setPosition(10.0, rackSpeed); // 10 cm at 5 cm/s
@@ -25,12 +25,13 @@ int StartStates(int state){
 
       rackTrajectory.update();
 
-      if(distSensorF.getDistCm() <= 32 && rackTrajectory.state == RackTrajectory::IDLE){
+      if(distSensorF.getDistCm() <= 36 && rackTrajectory.state == RackTrajectory::IDLE){
         // distance from wall and front sensor achieved, stop line following
         drive.stop();
         state = 2;
       }
 
+    //Serial.println(distSensorF.getDistCm());
     break;}
 
     case 2:{ // turn 90 degrees
@@ -57,12 +58,17 @@ int StartStates(int state){
       //Serial.println(distSensorR.getDistCm());
       //Serial.println(wallFollowStartT);
 
-      wallFollow.start(-200, 26);
+      wallFollow.start(-100, 25);
       
-      if (millis() - wallFollowStartT >= 5000UL){ // stop after 5 s
+      if (millis() - wallFollowStartT >= 10000UL){ // stop after 10 s
         wallFollow.stop();
         state = 4;
         wallFollowTiming = false;
+
+        // Set new PID gains after dropping off Ginny
+        driveTraj1PID.setGains(36.74, 300, 1.075);
+        driveTraj2PID.setGains(36.74, 300, 1.075);
+
       }
     break;}
   }
