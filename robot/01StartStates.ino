@@ -58,7 +58,7 @@ int StartStates(int state){
       //Serial.println(distSensorR.getDistCm());
       //Serial.println(wallFollowStartT);
 
-      wallFollow.start(-100, 25);
+      wallFollow.start(-100, 26);
       
       if (millis() - wallFollowStartT >= 10000UL){ // stop after 10 s
         wallFollow.stop();

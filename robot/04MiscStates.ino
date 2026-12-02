@@ -9,7 +9,7 @@ int MiscStates(int state){
 
       leverServo.setAngle(leverState2);
 
-      if ((millis() - servoStartTG) >= 4000UL){ 
+      if ((millis() - servoStartTG) >= 3000UL){ 
         leverServo.setAngle(leverState1);
         servoTimingG = false;
         stateG = 0;

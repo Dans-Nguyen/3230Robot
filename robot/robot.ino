@@ -22,9 +22,9 @@
 
 // Initialize PID objects
 PID lineFollowPID(100, 0, 0.1f);  // PID object for line following
-PID wallFollowPID(10, 0, 0.15f);  // PID object for wall following
-PID driveTraj1PID(50.0f, 150.0f, 1.35f); // PID object for wheel 1 drive trajectory
-PID driveTraj2PID(50.0f, 150.0f, 1.35f); // PID object for wheel 2 drive trajectory
+PID wallFollowPID(10.0f, 0, 0.15f);  // PID object for wall following
+PID driveTraj1PID(500.0f, 0, 5.0f); // PID object for wheel 1 drive trajectory
+PID driveTraj2PID(500.0f, 0, 5.0f); // PID object for wheel 2 drive trajectory
 PID rackTrajPID(400, 0, 0); // PID object for rack trajectory
 
 // Initialize encoder objects
@@ -203,5 +203,5 @@ void loop() {
 
   // TEST CASES
   state = TestStates(state);
-  Serial.println(state);
+  //Serial.println(state);
 }
