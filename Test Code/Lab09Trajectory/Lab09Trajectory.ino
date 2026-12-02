@@ -46,6 +46,9 @@ void setup() {
   md.enableDrivers();
   md.flipM1(true);
 
+  analogWrite(5, 0);
+  analogWrite(6, 0);
+
   Serial.begin(9600);
   t_old = micros() / 1000000.;
   t0 = micros() / 1000000.;

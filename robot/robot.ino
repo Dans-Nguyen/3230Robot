@@ -21,10 +21,10 @@
 #include "automation/SerialCommsMega.h"
 
 // Initialize PID objects
-PID lineFollowPID(100, 0, 10);  // PID object for line following
-PID wallFollowPID(50, 0, 0);  // PID object for wall following
-PID driveTraj1PID(600, 0, 10); // PID object for wheel 1 drive trajectory
-PID driveTraj2PID(600, 0, 10); // PID object for wheel 2 drive trajectory
+PID lineFollowPID(100, 0, 0.1f);  // PID object for line following
+PID wallFollowPID(10, 0, 0.15f);  // PID object for wall following
+PID driveTraj1PID(50.0f, 150.0f, 1.35f); // PID object for wheel 1 drive trajectory
+PID driveTraj2PID(50.0f, 150.0f, 1.35f); // PID object for wheel 2 drive trajectory
 PID rackTrajPID(400, 0, 0); // PID object for rack trajectory
 
 // Initialize encoder objects
@@ -53,13 +53,13 @@ float paddleState1 = 0;
 float shipButtonState1 = 30;
 float leverState1 = 5;
 
-float pickButtonState2 = 145;
+float pickButtonState2 = 35;
 float paddleState2 = 90;
 float shipButtonState2 = 100;
 float leverState2 = 125;
 
 // servo objects
-ServoControl pickButtonServo(45, pickButtonState1);
+ServoControl pickButtonServo(46, pickButtonState1);
 ServoControl paddleServo(44, paddleState1);
 ServoControl shipButtonServo(12, shipButtonState1);
 ServoControl leverServo(13, leverState1);
@@ -203,4 +203,5 @@ void loop() {
 
   // TEST CASES
   state = TestStates(state);
+  Serial.println(state);
 }
