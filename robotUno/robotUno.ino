@@ -2,6 +2,7 @@
 
 #include "MD_TCS_3200.h" // Color
 #include "Hall_Effect.h" // Magnet
+#include "Button.h" // uno button
 
 // Automation classes
 #include "DetectBlock.h" // block color and magnet
@@ -11,6 +12,9 @@
 SoftwareSerial UnoXbee(2, 3);
 MD_TCS3200 colorSensor(4, 5, 6, 7, 8, 10);
 Hall_Effect hallEffect(A2);
+
+// ship button object 
+Button button(13);
 
 DetectBlock detectBlock(colorSensor, hallEffect);
 SerialCommsUno SerialUno(UnoXbee, 115200UL); // Must match Mega's Serial2 baud rate of 115200

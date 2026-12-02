@@ -57,6 +57,10 @@ int TestCasesUno(int state){
       }
     break;}
     
+    case 125: { // test uno button
+        Serial.println(button.state());
+
+    break;}
   
   }
   return state;
