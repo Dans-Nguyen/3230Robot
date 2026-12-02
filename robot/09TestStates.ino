@@ -116,6 +116,10 @@ int TestStates(int state){
       }
     break;}
 
+    case 404:{
+      drive.setSpeeds(-200, -200);
+    break;}
+
   }
 
   
