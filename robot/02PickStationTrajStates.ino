@@ -1,4 +1,4 @@
-int PickStationTrajStates(int state){
+void PickStationTrajStates(){
   // S-curve variables
   float sCurveRadius = 18.786; // cm
   float sCurveAngle = 0.616; // rad
@@ -10,7 +10,7 @@ int PickStationTrajStates(int state){
 
       if (driveTrajectory.state == DriveTrajectory::IDLE) {
         driveTrajectory.reset();
-        driveTrajectory.startStraight(170.0f, 5.0f);
+        driveTrajectory.startStraight(172.0f, 5.0f);
       }
 
       driveTrajectory.update();
@@ -38,7 +38,7 @@ int PickStationTrajStates(int state){
 
       if (driveTrajectory.state == DriveTrajectory::IDLE) {
         driveTrajectory.reset();
-        driveTrajectory.startStraight(23.0f, 3.0f);
+        driveTrajectory.startStraight(21.5f, 3.0f);
       }
 
       driveTrajectory.update();
@@ -104,5 +104,4 @@ int PickStationTrajStates(int state){
 
   }
 
-  return state;
 }

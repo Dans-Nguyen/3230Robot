@@ -1,4 +1,4 @@
-int LoopCases(int state){
+void LoopCases(){
 
   // LOOPING CASES
   switch(state){
@@ -45,6 +45,8 @@ int LoopCases(int state){
         servoTiming = true;
       }
 
+      
+
       if (rackTrajectory.state == RackTrajectory::IDLE) {
         rackTrajectory.setPosition(10, rackSpeed);
       }
@@ -54,20 +56,34 @@ int LoopCases(int state){
       pickButtonServo.setAngle(pickButtonState2);
       //Serial.println(servoStartT);
 
-      if (rackTrajectory.state == RackTrajectory::IDLE 
-          && (millis() - servoStartT) >= 1000UL){ 
+      if ((rackTrajectory.state == RackTrajectory::IDLE 
+          && (millis() - servoStartT) >= 1000UL)){ 
         pickButtonServo.setAngle(pickButtonState1);
         servoTiming = false;
+        
         state = 51;
       }
 
+      
+
     break;}
 
-    case 51:{ // wait for block detection
+    case 51:{ // wait for block detection. Skip if no block is detected for 5 s
+      if (!pickButtonPressed) {
+        pickButtonT = millis();
+        pickButtonPressed = true;
+      }
+
       detectBlock.update();
       if(detectBlock.blockDetected()){
         state = 52;
       }
+
+      if (millis() - pickButtonT >= 5000UL){
+        pickButtonPressed = false;
+        state = 54;
+      }
+
     break;}
 
     case 52:{ // process block
@@ -123,8 +139,4 @@ int LoopCases(int state){
     
 
   }
-
-  
-  return state;
-
 }

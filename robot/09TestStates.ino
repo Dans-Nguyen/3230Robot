@@ -1,4 +1,4 @@
-int TestStates(int state){
+void TestStates(){
   switch(state){
     // 120 state for testing order reception
     case 120:{
@@ -122,7 +122,4 @@ int TestStates(int state){
 
   }
 
-  
-
-  return state;
 }

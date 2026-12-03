@@ -51,8 +51,8 @@ void loop() {
 
   if (SerialUno.stateAvailable) {
     state = SerialUno.getState();
-    Serial.print("Set state to: ");
-    Serial.println(state);
+    //Serial.print("Set state to: ");
+    //Serial.println(state);
 
   } else if (SerialUno.arrayAvailable){
     const uint8_t* receivedOrder = SerialUno.getArray();
@@ -80,6 +80,11 @@ void loop() {
 
     Serial.print("Set state to: ");
     Serial.println(state);
+  }
+
+  // ship button pressed
+  if(button.state() == 0) {
+    SerialUno.sendState(513);
   }
 
   state = TestCasesUno(state);
