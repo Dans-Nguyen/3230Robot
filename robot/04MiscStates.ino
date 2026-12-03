@@ -1,4 +1,4 @@
-int MiscStates(int state){
+void MiscStates(){
   switch(stateG) {
     case 1:{ // Reverse conveyor for some time
       // record time once
@@ -9,7 +9,7 @@ int MiscStates(int state){
 
       leverServo.setAngle(leverState2);
 
-      if ((millis() - servoStartTG) >= 4000UL){ 
+      if ((millis() - servoStartTG) >= 3500UL){ 
         leverServo.setAngle(leverState1);
         servoTimingG = false;
         stateG = 0;
@@ -30,10 +30,20 @@ int MiscStates(int state){
         shipButtonServo.setAngle(shipButtonState1);
         servoTimingG = false;
         stateG = 0;
+
+        // The completed order must not remain active while waiting for the
+        // next one.  Send the cleared buffer to the Uno as well.
+        for (uint8_t i = 0; i < SerialCommsMega::MAX_ARRAY_SIZE; i++) {
+          activeOrder[i] = 0;
+        }
+        activeOrderCount = 0;
+        SerialMega.sendArray(activeOrder);
+
+        state = 49;
+        Serial.println(state);
       }
     
     break;}
   }
 
-  return stateG;
 }

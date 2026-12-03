@@ -22,9 +22,9 @@
 
 // Initialize PID objects
 PID lineFollowPID(100, 0, 0.1f);  // PID object for line following
-PID wallFollowPID(10, 0, 0.15f);  // PID object for wall following
-PID driveTraj1PID(50.0f, 150.0f, 1.35f); // PID object for wheel 1 drive trajectory
-PID driveTraj2PID(50.0f, 150.0f, 1.35f); // PID object for wheel 2 drive trajectory
+PID wallFollowPID(10.0f, 0, 0.15f);  // PID object for wall following
+PID driveTraj1PID(400.0f, 0, 6.0f); // PID object for wheel 1 drive trajectory
+PID driveTraj2PID(400.0f, 0, 6.0f); // PID object for wheel 2 drive trajectory
 PID rackTrajPID(400, 0, 0); // PID object for rack trajectory
 
 // Initialize encoder objects
@@ -53,7 +53,7 @@ float paddleState1 = 0;
 float shipButtonState1 = 30;
 float leverState1 = 5;
 
-float pickButtonState2 = 35;
+float pickButtonState2 = 25;
 float paddleState2 = 90;
 float shipButtonState2 = 100;
 float leverState2 = 125;
@@ -92,6 +92,7 @@ unsigned long wallFollowStartT = 0;
 unsigned long servoStartT = 0;  // Servo time variable for pick station buttomn
 unsigned long servoStartTG = 0; // Servo time variable for Ginny servos
 unsigned long blockProcessT = 0;
+unsigned long pickButtonT = 0;
 
 // bools
 bool wallFollowTiming = false;
@@ -99,6 +100,7 @@ bool servoTiming = false;
 bool servoTimingG = false;
 bool blockProcessTiming = false;
 bool orderCleared = false;
+bool pickButtonPressed = false;
 
 // Initialize data storage variables
 float rackSpeed = 15.0f; // rack speed in cm/s
@@ -190,18 +192,18 @@ void loop() {
   }
 
   // LEAVING START AREA 0 - 3
-  state = StartStates(state);
+  StartStates();
 
   // PICKING STATION TRAJECTORY 4 - 6
-  state = PickStationTrajStates(state);
+  PickStationTrajStates();
 
   // LOOP 49 ONWARDS
-  state = LoopCases(state);
+  LoopCases();
 
   // GINNY 1-2
-  stateG = MiscStates(stateG); 
+  MiscStates(); 
 
   // TEST CASES
-  state = TestStates(state);
-  Serial.println(state);
+  TestStates();
+  //Serial.println(state);
 }

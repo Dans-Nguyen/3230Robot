@@ -52,6 +52,9 @@ void setup() {
   Serial.begin(9600);
   t_old = micros() / 1000000.;
   t0 = micros() / 1000000.;
+
+  analogWrite(5,0);
+  analogWrite(6,0);
 }
 
 void loop() {
@@ -86,8 +89,8 @@ void loop() {
   }
 
   // drive straight 50 cm
-  theta1_final = xf/rw; // final distance 50 cm
-  theta2_final = xf/rw; // final distance 50 cm
+  theta1_final = -xf/rw; // final distance 50 cm
+  theta2_final = -xf/rw; // final distance 50 cm
   omega1_des = theta1_final/maxT; // rad/s
   omega2_des = theta2_final/maxT; // rad/s 
 

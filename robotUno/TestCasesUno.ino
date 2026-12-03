@@ -15,7 +15,7 @@ int TestCasesUno(int state){
     break;}
 
     case 122: { // send state
-      SerialUno.sendState((int)49);
+      SerialUno.sendState((int)50);
       state = 0;
       break;
     }
@@ -57,6 +57,14 @@ int TestCasesUno(int state){
       }
     break;}
     
+    case 125: { // test uno button
+        Serial.println(button.state());
+
+    break;}
+
+    case 126: {
+      SerialUno.sendArray(activeOrder);
+    break;}
   
   }
   return state;

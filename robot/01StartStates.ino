@@ -1,4 +1,4 @@
-int StartStates(int state){
+void StartStates(){
   switch(state){
 
     // RESETTING CASE
@@ -37,7 +37,7 @@ int StartStates(int state){
     case 2:{ // turn 90 degrees
       if (driveTrajectory.state == DriveTrajectory::IDLE) {
         driveTrajectory.reset();
-        driveTrajectory.startRotate(PI/2.0f, 1.0f); // 90 deg in 1 seconds
+        driveTrajectory.startRotate(PI/2.0f, 0.4f); // 90 deg in 1 seconds
       }
 
       driveTrajectory.update();
@@ -58,7 +58,7 @@ int StartStates(int state){
       //Serial.println(distSensorR.getDistCm());
       //Serial.println(wallFollowStartT);
 
-      wallFollow.start(-100, 25);
+      wallFollow.start(-100, 26.0f);
       
       if (millis() - wallFollowStartT >= 10000UL){ // stop after 10 s
         wallFollow.stop();
@@ -72,5 +72,4 @@ int StartStates(int state){
       }
     break;}
   }
-  return state;
 }

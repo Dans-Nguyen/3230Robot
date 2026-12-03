@@ -1,4 +1,4 @@
-int TestStates(int state){
+void TestStates(){
   switch(state){
     // 120 state for testing order reception
     case 120:{
@@ -117,12 +117,9 @@ int TestStates(int state){
     break;}
 
     case 404:{
-      drive.setSpeeds(-200, -200);
-    break;}
+      drive.setSpeeds(200,200);
+    }
 
   }
 
-  
-
-  return state;
 }
