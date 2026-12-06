@@ -23,8 +23,10 @@ int UnoStates(int state){
         bool matchFound = false;
 
         // check if block is in activeOrder
+        uint8_t blockColor = detectBlock.getColor();
+
         for (uint8_t i = 0; i < SerialCommsUno::MAX_ARRAY_SIZE; i++) {
-          if (detectBlock.getColor() == activeOrder[i]) {
+          if (blockColor != 0 && blockColor == activeOrder[i]) {
             colorIsListed = true;
             break;
           }
@@ -42,12 +44,20 @@ int UnoStates(int state){
           }
           
 
-          // keep block, send array
+          // keep block
           SerialUno.sendArray(activeOrder);
           state = 3;
         } else{
-          // discard block
-          SerialUno.sendState((int)512);
+
+          // discard block only if there are orders left in activeOrder
+          if (!orderIsEmpty()) {
+            SerialUno.sendState((int)512);
+          } else if () {
+            // Send command to stop block dispenser
+            SerialUno.sendState((int)514);
+
+          }
+
           state = 3;
         }
 

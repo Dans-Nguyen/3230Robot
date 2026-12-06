@@ -68,21 +68,21 @@ void TestStates(){
       }
     break;}
 
-    case 401:{
-      // record time once
-      if (!servoTiming){
-        servoStartT = millis();
-        servoTiming = true;
-      }
+    // case 401:{
+    //   // record time once
+    //   if (!servoTiming){
+    //     servoStartT = millis();
+    //     servoTiming = true;
+    //   }
 
-      paddleServo.setAngle(paddleState2);
+    //   paddleServo.setAngle(paddleState2);
 
-      if (millis() - servoStartT >= 2000UL){ // stop after 2 s 
-        paddleServo.setAngle(paddleState1);
-        servoTiming = false;
-        state = 999;
-      }
-    break;}
+    //   if (millis() - servoStartT >= 2000UL){ // stop after 2 s 
+    //     paddleServo.setAngle(paddleState1);
+    //     servoTiming = false;
+    //     state = 999;
+    //   }
+    // break;}
 
     case 402:{
       // record time once

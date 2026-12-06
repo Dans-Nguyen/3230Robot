@@ -37,7 +37,7 @@ void StartStates(){
     case 2:{ // turn 90 degrees
       if (driveTrajectory.state == DriveTrajectory::IDLE) {
         driveTrajectory.reset();
-        driveTrajectory.startRotate(PI/2.0f, 0.4f); // 90 deg in 1 seconds
+        driveTrajectory.startRotate(PI/2.0f, 0.75f); // 90 deg in x seconds
       }
 
       driveTrajectory.update();
@@ -58,16 +58,12 @@ void StartStates(){
       //Serial.println(distSensorR.getDistCm());
       //Serial.println(wallFollowStartT);
 
-      wallFollow.start(-100, 26.0f);
+      wallFollow.start(-100, 25.8f);
       
       if (millis() - wallFollowStartT >= 10000UL){ // stop after 10 s
         wallFollow.stop();
         state = 4;
         wallFollowTiming = false;
-
-        // Set new PID gains after dropping off Ginny
-        driveTraj1PID.setGains(36.74, 300, 1.075);
-        driveTraj2PID.setGains(36.74, 300, 1.075);
 
       }
     break;}

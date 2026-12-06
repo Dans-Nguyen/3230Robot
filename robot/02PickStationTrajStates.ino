@@ -1,7 +1,4 @@
 void PickStationTrajStates(){
-  // S-curve variables
-  float sCurveRadius = 18.786; // cm
-  float sCurveAngle = 0.616; // rad
 
   switch(state){
     // PICKING STATION TRAJECTORY
@@ -9,8 +6,10 @@ void PickStationTrajStates(){
     case 4:{ // drive to picking station
 
       if (driveTrajectory.state == DriveTrajectory::IDLE) {
+        // driveTraj1PID.setGains(60.0f, 50.0f, 6.0f);
+        // driveTraj2PID.setGains(60.0f, 50.0f, 6.0f);
         driveTrajectory.reset();
-        driveTrajectory.startStraight(172.0f, 5.0f);
+        driveTrajectory.startStraight(172.0f, 4.0f);
       }
 
       driveTrajectory.update();
@@ -47,59 +46,6 @@ void PickStationTrajStates(){
         state = 49;                  // Advance to next robot state
       }
     break;}
-
-    // case 6:{ // reverse it a little
-
-    //   if (driveTrajectory.state == DriveTrajectory::IDLE) {
-    //     driveTrajectory.reset();
-    //     driveTrajectory.startStraight(-22.0f, 1.0f);
-    //   }
-
-    //   driveTrajectory.update();
-
-    //   if (driveTrajectory.state == DriveTrajectory::IDLE) {
-    //     state = 7;                  // Advance to next robot state
-    //   }
-    // break;}
-
-    // case 7:{ // line follow
-    //   lineFollow.start(50);
-
-    //   if(distSensorF.getDistCm() <= 22){
-    //     // distance from wall and front sensor achieved, stop line following
-    //     drive.stop();
-    //     state = 8;
-    //   }
-    // break;}
-
-    // case 8:{ // S-curve 1
-
-    //   if (driveTrajectory.state == DriveTrajectory::IDLE) {
-    //     driveTrajectory.reset();
-    //     driveTrajectory.startCurve(sCurveAngle, sCurveRadius, 4.0f, false);
-    //   }
-
-    //   driveTrajectory.update();
-
-    //   if (driveTrajectory.state == DriveTrajectory::IDLE) {
-    //     state = 9;                  // Advance to next robot state
-    //   }
-    // break;}
-
-    // case 9:{ // S-curve 2
-
-    //   if (driveTrajectory.state == DriveTrajectory::IDLE) {
-    //     driveTrajectory.reset();
-    //     driveTrajectory.startCurve(sCurveAngle, sCurveRadius, 4.0f, true);
-    //   }
-
-    //   driveTrajectory.update();
-
-    //   if (driveTrajectory.state == DriveTrajectory::IDLE) {
-    //     state = 10;                  // Advance to next robot state
-    //   }
-    // break;}
-
     
 
   }

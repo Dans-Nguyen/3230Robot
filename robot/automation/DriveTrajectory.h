@@ -101,8 +101,11 @@ class DriveTrajectory {
     }
     
     // set motor commands
-    _m1c = (int)(_PID1.update(_theta1_des, _theta1));
-    _m2c = (int)(_PID2.update(_theta2_des, _theta2)); 
+    _m1c = (_PID1.update(_theta1_des, _theta1, _omega1_des));
+    _m2c = (_PID2.update(_theta2_des, _theta2, _omega2_des));
+    
+    _m1c = constrain(_m1c, -400, 400);
+    _m2c = constrain(_m2c, -400, 400);
 
     // Once position error and velocity is small, stop trajectory
     if (fabs(_theta1_final - _theta1) < _positionTolerance &&
@@ -112,6 +115,8 @@ class DriveTrajectory {
         elapsedTime >= _maxT) {
 
       _drive.stop();
+      _PID1.reset();
+      _PID2.reset();
       _m1c = 0;
       _m2c = 0;
 
@@ -129,23 +134,23 @@ class DriveTrajectory {
 
     // if (((_t - _print_time)/1000000.0f) > 0.1) {  // non-blocking way to delay printing
     //   // print any variables of interest inside this if statement
-      // Serial.print(_theta1);
-      // Serial.print('\t');
-      // Serial.print(_theta1_des);
-      // Serial.print('\t');
-      // Serial.print(_theta1_final);
-      // Serial.print('\t');
-      // Serial.print(constrain(_m1c, -400, 400));
-      // Serial.print('\t');
-      // Serial.print(_theta2);
-      // Serial.print('\t');
-      // Serial.print(_theta2_des);
-      // Serial.print('\t');
-      // Serial.print(_theta2_final);
-      // Serial.print('\t');
-      // Serial.print(constrain(_m2c, -400, 400));
-      // Serial.print('\t');
-      // Serial.println(elapsedTime);
+    //   Serial.print(_theta1);
+    //   Serial.print('\t');
+    //   Serial.print(_theta1_des);
+    //   Serial.print('\t');
+    //   Serial.print(_theta1_final);
+    //   Serial.print('\t');
+    //   Serial.print(constrain(_m1c, -400, 400));
+    //   Serial.print('\t');
+    //   Serial.print(_theta2);
+    //   Serial.print('\t');
+    //   Serial.print(_theta2_des);
+    //   Serial.print('\t');
+    //   Serial.print(_theta2_final);
+    //   Serial.print('\t');
+    //   Serial.print(constrain(_m2c, -400, 400));
+    //   Serial.print('\t');
+    //   Serial.println(elapsedTime);
 
 
     //   _print_time = _t;
@@ -203,8 +208,8 @@ class DriveTrajectory {
   const double _velocityTolerance = 0.1;  // rad/s
 
   // Motor speed command
-  int _m1c = 0;
-  int _m2c = 0;
+  float _m1c = 0;
+  float _m2c = 0;
 
   // time variables
   unsigned long _t, _tOld, _print_time, _tStart = 0; 

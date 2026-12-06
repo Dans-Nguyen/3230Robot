@@ -9,7 +9,7 @@ void MiscStates(){
 
       leverServo.setAngle(leverState2);
 
-      if ((millis() - servoStartTG) >= 3500UL){ 
+      if ((millis() - servoStartTG) >= 3900UL){ 
         leverServo.setAngle(leverState1);
         servoTimingG = false;
         stateG = 0;
@@ -29,21 +29,36 @@ void MiscStates(){
       if ((millis() - servoStartTG) >= 1000UL){ 
         shipButtonServo.setAngle(shipButtonState1);
         servoTimingG = false;
+        stateG = 3;
+      }
+    
+    break;}
+
+    case 3:{ // reverse belt to clear belt
+      if (!servoTimingG){
+        servoStartTG = millis();
+        servoTimingG = true;
+      }
+
+      leverServo.setAngle(leverState2);
+
+      if ((millis() - servoStartTG) >= 21500UL){ 
+        leverServo.setAngle(leverState1);
+        servoTimingG = false;
         stateG = 0;
 
-        // The completed order must not remain active while waiting for the
-        // next one.  Send the cleared buffer to the Uno as well.
+        // reset Uno order
         for (uint8_t i = 0; i < SerialCommsMega::MAX_ARRAY_SIZE; i++) {
           activeOrder[i] = 0;
         }
+        
         activeOrderCount = 0;
         SerialMega.sendArray(activeOrder);
 
         state = 49;
-        Serial.println(state);
       }
-    
     break;}
+
   }
 
 }

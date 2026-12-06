@@ -39,7 +39,7 @@ char color = colorSensor.getBlockColor();
 class MD_TCS3200 {
 public:
   // Set up pins
-  MD_TCS3200(uint8_t s0, uint8_t s1, uint8_t s2, uint8_t s3, uint8_t outPin, uint8_t LEDPin, uint8_t numSamples = 5)
+  MD_TCS3200(uint8_t s0, uint8_t s1, uint8_t s2, uint8_t s3, uint8_t outPin, uint8_t LEDPin, uint8_t numSamples = 10)
       : _s0(s0), _s1(s1), _s2(s2), _s3(s3), _outPin(outPin), _LEDPin(LEDPin), _numSamples(numSamples) {}
 
   void begin() {
@@ -89,11 +89,11 @@ public:
     // Serial.print("\t");
     // Serial.println(_Cf, 2);
 
-    if (_Cf <= 0 || _Cf >= 90) {
-      _blockColor = 0;   // invalid/no reading
-      _blockDetected = false;
-      return;
-    }
+    // if (_Cf <= 0 || _Cf >= 110) {
+    //   _blockColor = 0;   // invalid/no reading
+    //   _blockDetected = false;
+    //   return;
+    // }
 
     // Normalize color data
     float RNorm = _Cf/_Rf * 100.0f;
@@ -130,6 +130,9 @@ public:
       _blockColor = 2;
       _blockDetected = true;
 
+    } else {
+      _blockColor = 0;   // invalid/no reading
+      _blockDetected = false;
     }
 
   }

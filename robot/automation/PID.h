@@ -20,21 +20,24 @@ class PID {
     PID(float kp, float ki, float kd)
     : _kp(kp), _ki(ki), _kd(kd),
       _P(0), _I(0), _D(0),
-      _prevError(0), _error(0) {}
+      _error(0),
+      _integral(0), _derivative(0),
+      _t(0), _tOld(0), _dt(0) {}
 
     // Call continuously
-    float update(float targetVal, float measVal) {
+    float update(float targetVal, float measVal, float targetValDer = 0) {
       _t = micros();
 
       // Establish starting time on first call
-      if (_tOld == 0){
+      if (_tOld == 0) {
         _tOld = _t;
-        _prevError = targetVal - measVal;
+        _prevMeasVal = measVal;   // Required
+        _derivativef = 0.0f;
         return 0;
-      }
+}
 
       _dt = (_t - _tOld) / 1000000.0f; // seconds
-      if (_dt <= 0) {return 0;}  // for invalid dt measurements
+      if (_dt <= 0) return _P + _I + _D;
 
       _error = targetVal - measVal;
 
@@ -43,14 +46,17 @@ class PID {
 
       // I term
       _integral += _error * _dt;
+      _integral = constrain(_integral, -400, 400);
       _I = _ki * _integral;
 
       // D term
-      _derivative = (_error - _prevError) / _dt;
-      _D = _kd * _derivative;
+      _derivative = (measVal - _prevMeasVal) / _dt;
+      _derivativef = _alpha*_derivative + (1-_alpha)*_derivativef;
+      _D = _kd * (targetValDer - _derivativef);
 
-      _prevError = _error;
       _tOld = _t;
+
+      _prevMeasVal = measVal;
 
       return _P + _I + _D;
     }
@@ -67,7 +73,7 @@ class PID {
       _D = 0.0f;
 
       _error = 0.0f;
-      _prevError = 0.0f;
+      _prevMeasVal = 0.0f;
 
       _integral = 0.0f;
 
@@ -78,9 +84,14 @@ class PID {
   private:
     float _kp, _ki, _kd; // PID gains
     float _P, _I, _D;    // PID terms
-    float _prevError, _error;        // error terms
+    float _error;
     float _integral;
     float _derivative;
+    float _derivativef = 0;
+
+    float _prevMeasVal;
+
+    float _alpha = 0.2;
 
     // time variables
     unsigned long _t, _tOld = 0; 

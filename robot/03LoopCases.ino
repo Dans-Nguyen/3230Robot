@@ -54,35 +54,32 @@ void LoopCases(){
       rackTrajectory.update();
 
       pickButtonServo.setAngle(pickButtonState2);
-      //Serial.println(servoStartT);
 
       if ((rackTrajectory.state == RackTrajectory::IDLE 
           && (millis() - servoStartT) >= 1000UL)){ 
+
         pickButtonServo.setAngle(pickButtonState1);
         servoTiming = false;
         
         state = 51;
+        lastBlockDetectionT = millis();
       }
-
-      
 
     break;}
 
-    case 51:{ // wait for block detection. Skip if no block is detected for 5 s
-      if (!pickButtonPressed) {
-        pickButtonT = millis();
-        pickButtonPressed = true;
-      }
-
+    case 51:{ // wait for block detection. Skip if no block is detected for some time
       detectBlock.update();
-      if(detectBlock.blockDetected()){
-        state = 52;
-      }
 
-      if (millis() - pickButtonT >= 5000UL){
-        pickButtonPressed = false;
+        detectBlock.update();
+
+      if (detectBlock.blockDetected()) {
+        lastBlockDetectionT = millis();
+        state = 52;
+
+      } else if (millis() - lastBlockDetectionT >= 8000UL) {
         state = 54;
       }
+
 
     break;}
 

@@ -29,6 +29,15 @@ unsigned long blockProcessT = 0;
 // Time bools
 bool blockProcessTiming = false;
 
+bool orderIsEmpty() {
+  for (uint8_t i = 0; i < SerialCommsUno::MAX_ARRAY_SIZE; i++) {
+    if (activeOrder[i] != 0) {
+      return false;
+    }
+  }
+  return true;
+}
+
 void setup() {
   Serial.begin(57600); 
   SerialUno.begin(); 

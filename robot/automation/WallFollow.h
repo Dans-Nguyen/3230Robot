@@ -20,6 +20,9 @@ class WallFollow{
       int m1c = (int)(baseSpeed + _PID.update(targetDist, distCm));
       int m2c = (int)(baseSpeed); //- _PID.update(targetDist, distCm));
 
+      m1c = constrain(m1c, -400, 400);
+      m2c = constrain(m2c, -400, 400);
+
       _drive.setSpeeds(m1c, m2c);
     }
 
