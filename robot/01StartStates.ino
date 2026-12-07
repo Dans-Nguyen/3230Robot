@@ -35,7 +35,10 @@ void StartStates(){
     break;}
 
     case 2:{ // turn 90 degrees
+
       if (driveTrajectory.state == DriveTrajectory::IDLE) {
+        driveTraj1PID.setGains(200.0f, 4.0f, 0.0);
+        driveTraj2PID.setGains(200.0f, 4.0f, 0.0);
         driveTrajectory.reset();
         driveTrajectory.startRotate(PI/2.0f, 0.75f); // 90 deg in x seconds
       }

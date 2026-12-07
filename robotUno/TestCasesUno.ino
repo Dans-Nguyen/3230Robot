@@ -15,7 +15,7 @@ int TestCasesUno(int state){
     break;}
 
     case 122: { // send state
-      SerialUno.sendState((int)50);
+      SerialUno.sendState((int)4);
       state = 0;
       break;
     }

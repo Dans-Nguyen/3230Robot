@@ -38,45 +38,55 @@ void LoopCases(){
       }
     break;}
 
-    case 50:{ // set rack to init position and hit picking station button
-      // record time once
-      if (!servoTiming){
+    case 50: { // Move rack to init position; press pick button only every X ms
+
+    if (rackTrajectory.state == RackTrajectory::IDLE) {
+      rackTrajectory.setPosition(10, rackSpeed);
+    }
+
+    rackTrajectory.update();
+
+    // Wait until the next dispense is allowed
+    if (!servoTiming) {
+      pickButtonServo.setAngle(pickButtonState1);  // released position
+
+      if (pickButtonT == 0 ||
+          millis() - pickButtonT >= PICK_INTERVAL_MS) {
+
         servoStartT = millis();
+        pickButtonT = servoStartT;             // records start of this press
         servoTiming = true;
+        pickButtonServo.setAngle(pickButtonState2); // press button
       }
 
-      
+      break;  // remain in state 50 while waiting
+    }
 
-      if (rackTrajectory.state == RackTrajectory::IDLE) {
-        rackTrajectory.setPosition(10, rackSpeed);
-      }
+    // Keep button pressed for 1 second
+    pickButtonServo.setAngle(pickButtonState2);
 
-      rackTrajectory.update();
+    if (rackTrajectory.state == RackTrajectory::IDLE &&
+        millis() - servoStartT >= 1000UL) {
 
-      pickButtonServo.setAngle(pickButtonState2);
+      pickButtonServo.setAngle(pickButtonState1);
+      servoTiming = false;
+      lastBlockDetectionT = millis();
 
-      if ((rackTrajectory.state == RackTrajectory::IDLE 
-          && (millis() - servoStartT) >= 1000UL)){ 
-
-        pickButtonServo.setAngle(pickButtonState1);
-        servoTiming = false;
-        
+      if (stateG != 3) {
         state = 51;
-        lastBlockDetectionT = millis();
       }
+    }
 
     break;}
 
     case 51:{ // wait for block detection. Skip if no block is detected for some time
       detectBlock.update();
 
-        detectBlock.update();
-
       if (detectBlock.blockDetected()) {
         lastBlockDetectionT = millis();
         state = 52;
 
-      } else if (millis() - lastBlockDetectionT >= 8000UL) {
+      } else if (millis() - lastBlockDetectionT >= PICK_INTERVAL_MS) {
         state = 54;
       }
 

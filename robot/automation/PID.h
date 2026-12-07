@@ -51,8 +51,9 @@ class PID {
 
       // D term
       _derivative = (measVal - _prevMeasVal) / _dt;
-      _derivativef = _alpha*_derivative + (1-_alpha)*_derivativef;
-      _D = _kd * (targetValDer - _derivativef);
+      //_derivativef = _alpha*_derivative + (1-_alpha)*_derivativef;
+      _derivativef = _derivative;
+      _D = _kd * (0 - _derivativef);
 
       _tOld = _t;
 
@@ -91,7 +92,7 @@ class PID {
 
     float _prevMeasVal;
 
-    float _alpha = 0.2;
+    float _alpha = 1.0f;
 
     // time variables
     unsigned long _t, _tOld = 0; 

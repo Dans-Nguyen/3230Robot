@@ -52,10 +52,6 @@ int UnoStates(int state){
           // discard block only if there are orders left in activeOrder
           if (!orderIsEmpty()) {
             SerialUno.sendState((int)512);
-          } else if () {
-            // Send command to stop block dispenser
-            SerialUno.sendState((int)514);
-
           }
 
           state = 3;

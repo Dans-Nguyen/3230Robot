@@ -23,8 +23,8 @@
 // Initialize PID objects
 PID lineFollowPID(100, 0, 0.1f);  // PID object for line following
 PID wallFollowPID(20.0f, 0, 0.15f);  // PID object for wall following
-PID driveTraj1PID(60.0f, 120.0f, 1.5f); // PID object for wheel 1 drive trajectory
-PID driveTraj2PID(60.0f, 120.0f, 1.5f); // PID object for wheel 2 drive trajectory
+PID driveTraj1PID(100.0f, 2.0f, 0.0f); // PID object for wheel 1 drive trajectory
+PID driveTraj2PID(100.0f, 2.0f, 0.0f); // PID object for wheel 2 drive trajectory
 PID rackTrajPID(400, 0, 0); // PID object for rack trajectory
 
 // Initialize encoder objects
@@ -109,6 +109,8 @@ float rackSpeed = 15.0f; // rack speed in cm/s
 // Active order storage variable
 uint8_t activeOrder[ReceiveOrder::MAX_BLOCKS] = {0, 1, 0, 0, 0};
 uint8_t activeOrderCount = 0;
+
+const unsigned long PICK_INTERVAL_MS = 8000UL;
 
 // Initialize state variables
 int receivedState = 0;
